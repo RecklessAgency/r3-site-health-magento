@@ -22,6 +22,7 @@
                 <item name="accounts-created" xsi:type="object">Reckless\SiteHealth\Model\Check\AccountsCreated</item>
                 <item name="admin-users" xsi:type="object">Reckless\SiteHealth\Model\Check\AdminUsers</item>
                 <item name="admin-created" xsi:type="object">Reckless\SiteHealth\Model\Check\AdminCreated</item>
+                <item name="integrations" xsi:type="object">Reckless\SiteHealth\Model\Check\Integrations</item>
             </argument>
         </arguments>
     </type>
