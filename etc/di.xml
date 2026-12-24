@@ -26,6 +26,7 @@
                 <item name="orders-paid-unpaid" xsi:type="object">Reckless\SiteHealth\Model\Check\OrdersPaidUnpaid</item>
                 <item name="refunds" xsi:type="object">Reckless\SiteHealth\Model\Check\Refunds</item>
                 <item name="coupon-redemptions" xsi:type="object">Reckless\SiteHealth\Model\Check\CouponRedemptions</item>
+                <item name="config-integrity" xsi:type="object">Reckless\SiteHealth\Model\Check\ConfigIntegrity</item>
             </argument>
         </arguments>
     </type>
