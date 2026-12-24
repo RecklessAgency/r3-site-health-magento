@@ -24,6 +24,7 @@
                 <item name="admin-created" xsi:type="object">Reckless\SiteHealth\Model\Check\AdminCreated</item>
                 <item name="integrations" xsi:type="object">Reckless\SiteHealth\Model\Check\Integrations</item>
                 <item name="orders-paid-unpaid" xsi:type="object">Reckless\SiteHealth\Model\Check\OrdersPaidUnpaid</item>
+                <item name="refunds" xsi:type="object">Reckless\SiteHealth\Model\Check\Refunds</item>
             </argument>
         </arguments>
     </type>
