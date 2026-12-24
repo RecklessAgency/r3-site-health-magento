@@ -19,6 +19,7 @@
     <type name="Reckless\SiteHealth\Model\CheckPool">
         <arguments>
             <argument name="checks" xsi:type="array">
+                <item name="accounts-created" xsi:type="object">Reckless\SiteHealth\Model\Check\AccountsCreated</item>
             </argument>
         </arguments>
     </type>
