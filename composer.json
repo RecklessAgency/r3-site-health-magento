@@ -1,0 +1,35 @@
+{
+    "name": "reckless/module-site-health",
+    "description": "Read-only Magento 2 health checks that the R3 server agent runs on demand (counts and IDs only).",
+    "type": "magento2-module",
+    "version": "0.1.0",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "magento/framework": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6 || ^10.5"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Reckless\\SiteHealth\\": ""
+        }
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://mirror.mage-os.org/"
+        }
+    ],
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "magento/composer-dependency-version-audit-plugin": false
+        }
+    },
+    "minimum-stability": "stable"
+}
