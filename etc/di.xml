@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="r3_health" xsi:type="object">Reckless\SiteHealth\Console\Command\HealthCommand</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Magento builds every console command on every bin/magento call, so the checks sit behind a proxy. -->
+    <type name="Reckless\SiteHealth\Console\Command\HealthCommand">
+        <arguments>
+            <argument name="checks" xsi:type="object">Reckless\SiteHealth\Model\CheckPool\Proxy</argument>
+        </arguments>
+    </type>
+
+    <!-- A project module adds its own checks to this array from its own di.xml. -->
+    <type name="Reckless\SiteHealth\Model\CheckPool">
+        <arguments>
+            <argument name="checks" xsi:type="array">
+            </argument>
+        </arguments>
+    </type>
+</config>
