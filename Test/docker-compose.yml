@@ -1,0 +1,47 @@
+# The test environment: PHP with pdo_mysql and a throwaway database.
+#
+#   docker compose -f Test/docker-compose.yml run --rm php
+#   docker compose -f Test/docker-compose.yml down -v
+#
+# PHP_VERSION (8.1 to 8.4) and DB_IMAGE (for example mysql:8.0) pick other versions.
+#
+# To use a PHP on the host instead, start only the database and point the tests at its port:
+#
+#   docker compose -f Test/docker-compose.yml up -d db
+#   R3_TEST_DB_HOST=127.0.0.1 R3_TEST_DB_PORT=$(docker compose -f Test/docker-compose.yml port db 3306 | cut -d: -f2) \
+#     R3_TEST_DB_PASSWORD=root vendor/bin/phpunit
+name: r3-site-health-magento-test
+
+services:
+  db:
+    image: ${DB_IMAGE:-mariadb:10.6}
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: r3_health_test
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: r3_health_test
+    tmpfs:
+      - /var/lib/mysql
+    ports:
+      - "127.0.0.1::3306"
+
+  php:
+    build:
+      context: .
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.3}
+    image: r3-site-health-magento-test:php${PHP_VERSION:-8.3}
+    depends_on:
+      - db
+    working_dir: /module
+    volumes:
+      - ..:/module
+    environment:
+      R3_TEST_DB_HOST: db
+      R3_TEST_DB_NAME: r3_health_test
+      R3_TEST_DB_USER: root
+      R3_TEST_DB_PASSWORD: root
+    # The plain PHP image lacks some extensions Magento's framework asks for; the tests do not use them.
+    command: >
+      sh -c "composer update --no-interaction --no-progress --ignore-platform-req=ext-*
+      && vendor/bin/phpunit"
