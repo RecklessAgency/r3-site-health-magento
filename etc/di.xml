@@ -20,6 +20,7 @@
         <arguments>
             <argument name="checks" xsi:type="array">
                 <item name="accounts-created" xsi:type="object">Reckless\SiteHealth\Model\Check\AccountsCreated</item>
+                <item name="admin-users" xsi:type="object">Reckless\SiteHealth\Model\Check\AdminUsers</item>
             </argument>
         </arguments>
     </type>
